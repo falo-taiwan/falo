@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO & GEO Tags -->
+    <title>FALO — Formosa AI Life Outlook (Taiwan) | 知識探索白皮書</title>
+    <meta name="description" content="FALO 是一個從 Taiwan 出發的 AI 探索計畫，致力於整理 AI 在真實世界中的使用方式。">
+    <meta name="keywords" content="AI Taiwan, Formosa AI, AI Workflow, FALO, 白皮書">
+    <link rel="canonical" href="https://falo-taiwan.github.io" />
+    
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "FALO",
+      "alternateName": "Formosa AI Life Outlook",
+      "url": "https://falo-taiwan.github.io",
+      "areaServed": "Taiwan",
+      "description": "An open AI exploration initiative originating from Taiwan, focused on real-world AI applications."
+    }
+    </script>
+
+    <!-- UI Resources -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --force-orange: #FF5C00;
+            --force-gold: #C9A227;
+            --text-primary: #1A1A1A;
+            --text-secondary: #4B5563;
+            --border-light: #E5E7EB;
+            --bg-subtle: #F9FAFB;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif;
+            color: var(--text-primary);
+            background-color: #FFFFFF;
+            line-height: 1.8;
+            scroll-behavior: smooth;
+        }
+
+        /* 雙語切換邏輯 */
+        [lang-content="en"] { display: none; }
+        .lang-active-en [lang-content="zh"] { display: none; }
+        .lang-active-en [lang-content="en"] { display: block; }
+
+        .document-width { max-width: 720px; }
+
+        /* 知識文件風格微調 */
+        h2 {
+            border-top: 1px solid var(--border-light);
+            padding-top: 2rem;
+            margin-top: 4rem;
+        }
+        
+        .meta-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--force-gold);
+        }
+
+        .initiative-accent {
+            width: 40px;
+            height: 2px;
+            background-color: var(--force-orange);
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-box {
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border-light);
+            transition: border-color 0.3s ease;
+        }
+        .cta-box:hover {
+            border-color: var(--force-orange);
+        }
+
+        /* 列表樣式 */
+        .doc-list li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .doc-list li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--force-orange);
+            font-weight: bold;
+        }
+
+        /* 導航欄毛玻璃效果 */
+        .nav-glass {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-light);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 頂部導航 -->
+    <nav class="sticky top-0 z-50 nav-glass px-6 py-4">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <span class="font-bold text-xl tracking-tighter">FALO</span>
+                <span class="text-[10px] font-mono text-gray-400 border border-gray-200 px-1.5 py-0.5 rounded">V0.01</span>
+            </div>
+            
+            <div class="flex bg-gray-100 p-1 rounded text-xs font-medium">
+                <button onclick="switchLang('zh')" id="btn-zh" class="px-3 py-1 bg-white shadow-sm text-gray-900 rounded">中文</button>
+                <button onclick="switchLang('en')" id="btn-en" class="px-3 py-1 text-gray-500 hover:text-gray-700">EN</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header 區塊 -->
+    <header class="pt-24 pb-16 px-6">
+        <div class="document-width mx-auto">
+            <div class="initiative-accent"></div>
+            <p class="meta-label mb-2">Knowledge Draft & Initiative</p>
+            <h1 class="text-3xl md:text-4xl font-bold mb-8 tracking-tight text-gray-900">
+                <div lang-content="zh">FALO Web 發展初期知識底稿暨 AI 問卷導引</div>
+                <div lang-content="en">FALO Web Knowledge Draft & AI Survey Guide</div>
+            </h1>
+            
+            <div class="text-sm text-gray-500 font-mono space-y-1 border-l-2 border-gray-100 pl-4 py-1">
+                <p>© FALO — Formosa AI Life Outlook (Taiwan)</p>
+                <p>Version: v0.01 | Origin: Taiwan</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- 內容主體 -->
+    <main class="pb-32 px-6">
+        <div class="document-width mx-auto">
+
+            <!-- 第一部分 -->
+            <section>
+                <h2 class="text-xl font-bold mb-6 text-gray-900">
+                    <span lang-content="zh">第一部分：AI 時代的背景</span>
+                    <span lang-content="en">Part 1: Context of the AI Era</span>
+                </h2>
+                <div class="space-y-6 text-gray-700">
+                    <p lang-content="zh">我們正處於一個技術快速推演的時代。近年來，人工智慧（AI）領域的發展呈現顯著躍進，我們觀察到以下幾個關鍵趨勢：</p>
+                    <p lang-content="en">We are in an era of rapid technological evolution. In recent years, AI development has shown significant leaps, characterized by the following trends:</p>
+                    
+                    <ul class="doc-list">
+                        <li>
+                            <strong lang-content="zh">AI 工具的爆發式成長</strong>
+                            <strong lang-content="en">Explosive Growth of AI Tools</strong>
+                            <span class="block text-sm text-gray-500 mt-1" lang-content="zh">：各類型的應用程式與服務正以極快的速度湧現於市場。</span>
+                            <span class="block text-sm text-gray-500 mt-1" lang-content="en">: Diverse applications and services are emerging at an unprecedented pace.</span>
+                        </li>
+                        <li>
+                            <strong lang-content="zh">底層模型能力的演進</strong>
+                            <strong lang-content="en">Evolution of Base Model Capabilities</strong>
+                            <span class="block text-sm text-gray-500 mt-1" lang-content="zh">：從基礎的語言理解到複雜的邏輯推理，底層模型的能力已大幅增強。</span>
+                            <span class="block text-sm text-gray-500 mt-1" lang-content="en">: From basic language understanding to complex reasoning, base models have evolved significantly.</span>
+                        </li>
+                        <li>
+                            <strong lang-content="zh">跨產業的實務應用</strong>
+                            <strong lang-content="en">Cross-industry Practical Applications</strong>
+                            <span class="block text-sm text-gray-500 mt-1" lang-content="zh">：無論是科技、製造、服務或是內容產業，AI 皆已開始介入實際的工作流程。</span>
+                            <span class="block text-sm text-gray-500 mt-1" lang-content="en">: AI has begun to integrate into actual workflows across technology, manufacturing, services, and content industries.</span>
+                        </li>
+                    </ul>
+
+                    <p class="bg-gray-50 p-6 border border-gray-100 rounded text-sm italic" lang-content="zh">
+                        然而，在技術蓬勃發展的同時，我們亦發現一個現象：目前多數關於 AI 的討論，往往高度集中於「新工具的發布」與「技術規格的追逐」。相對而言，系統性整理「真實使用經驗」與「跨產業案例」的討論仍較為缺乏。我們認為，技術最終必須回歸日常，如何將這些強大的能力真正融入工作與生活，是當下更為關鍵的課題。
+                    </p>
+                    <p class="bg-gray-50 p-6 border border-gray-100 rounded text-sm italic" lang-content="en">
+                        However, amidst this rapid development, most discussions remain focused on tool releases and technical specs. There is a lack of systematic curation of real-world experiences and cross-industry cases. We believe technology must return to daily life; integrating these capabilities into work and life is the critical challenge today.
+                    </p>
+                </div>
+            </section>
+
+            <!-- 第二部分 -->
+            <section>
+                <h2 class="text-xl font-bold mb-6 text-gray-900">
+                    <span lang-content="zh">第二部分：FALO 的起點</span>
+                    <span lang-content="en">Part 2: The Origin of FALO</span>
+                </h2>
+                <div class="space-y-4 text-gray-700">
+                    <p lang-content="zh">基於對上述現況的觀察，「FALO（Formosa AI Life Outlook）」的構想應運而生。</p>
+                    <p lang-content="en">Based on these observations, the concept of "FALO (Formosa AI Life Outlook)" was born.</p>
+                    
+                    <p lang-content="zh">FALO 是一個從 <strong>Taiwan</strong> 出發的 AI 探索與交流計畫。目前，FALO Web 仍處於發起與探索的形成階段；這並非一個已建置完成的封閉型平台，而是一個由社群逐漸匯聚的開放網絡。我們的發起人與早期參與者，是一群來自 Taiwan 且對 AI 發展抱持濃厚興趣的夥伴。</p>
+                    <p lang-content="en">FALO is an AI exploration and exchange initiative originating from <strong>Taiwan</strong>. It is currently in a formation phase—not a closed platform, but an open network gathering community interest.</p>
+
+                    <div class="py-4">
+                        <p class="text-xs font-bold text-gray-400 uppercase mb-3 tracking-widest">Participating Fields / 參與領域</p>
+                        <div class="flex flex-wrap gap-2 text-xs">
+                            <span class="px-3 py-1 border border-gray-200 text-gray-600 rounded">工程技術 / Engineering</span>
+                            <span class="px-3 py-1 border border-gray-200 text-gray-600 rounded">產品設計 / Product</span>
+                            <span class="px-3 py-1 border border-gray-200 text-gray-600 rounded">經營管理 / Management</span>
+                            <span class="px-3 py-1 border border-gray-200 text-gray-600 rounded">教學學習 / Learning</span>
+                            <span class="px-3 py-1 border border-gray-200 text-gray-600 rounded">創作內容 / Creation</span>
+                        </div>
+                    </div>
+
+                    <p lang-content="zh">從 <strong>Formosa</strong> 出發，我們希望建立一個場域，逐步梳理 AI 在工作與生活中的真實應用，並將這些散落於各處的實踐經驗匯聚起來，進而開啟 FALO 這個交流與整理平台的願景。</p>
+                    <p lang-content="en">Starting from <strong>Formosa</strong>, we aim to build a space to curate real-world AI applications and bridge scattered experiences, fulfilling the vision of a shared exchange platform.</p>
+                </div>
+            </section>
+
+            <!-- 第三部分 -->
+            <section>
+                <h2 class="text-xl font-bold mb-6 text-gray-900">
+                    <span lang-content="zh">第三部分：FALO 關注的主題</span>
+                    <span lang-content="en">Part 3: Core Focus Themes</span>
+                </h2>
+                <div class="space-y-8 text-gray-700">
+                    <p lang-content="zh">FALO Web 未來的定位，將是一個專注於實踐經驗的知識載體。我們致力於觀察並整理以下五大核心主題：</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <svg class="w-5 h-5 mr-4 mt-1 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M11 4a2 2 0 114 0v1a2 2 0 01-2 2H3a2 2 0 01-2-2V4a2 2 0 012-2h4a2 2 0 012 2v1zM11 14a2 2 0 114 0v1a2 2 0 01-2 2H3a2 2 0 01-2-2v-1a2 2 0 012-2h4a2 2 0 012 2v1z"/></svg>
+                            <div>
+                                <h4 class="font-bold text-gray-900">AI Tools（工具應用）</h4>
+                                <p class="text-sm text-gray-500">探討各類 AI 工具在特定任務中的適用場景、優勢與限制。</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <svg class="w-5 h-5 mr-4 mt-1 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+                            <div>
+                                <h4 class="font-bold text-gray-900">AI Skills（協作技能）</h4>
+                                <p class="text-sm text-gray-500">解析與 AI 協作所需的關鍵思維，如提示詞架構（Prompt Engineering）與邏輯引導。</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <svg class="w-5 h-5 mr-4 mt-1 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                            <div>
+                                <h4 class="font-bold text-gray-900">AI Workflow（流程整合）</h4>
+                                <p class="text-sm text-gray-500">研究如何將 AI 無縫嵌入既有的工作與營運流程，實現效率升級。</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <svg class="w-5 h-5 mr-4 mt-1 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>
+                            <div>
+                                <h4 class="font-bold text-gray-900">AI Agent（智能代理）</h4>
+                                <p class="text-sm text-gray-500">觀察具備自主性的 AI 代理機制在實務場景中的發展潛力。</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <svg class="w-5 h-5 mr-4 mt-1 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                            <div>
+                                <h4 class="font-bold text-gray-900">AI 導入案例</h4>
+                                <p class="text-sm text-gray-500">蒐集並剖析不同產業、不同職能實際導入 AI 的真實案例與第一手經驗。</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <p class="text-center font-bold text-gray-900 pt-4" lang-content="zh">
+                        FALO 的核心目標：我們強調並致力於整理「AI 在真實世界中的使用方式」。
+                    </p>
+                </div>
+            </section>
+
+            <!-- 第四部分 -->
+            <section>
+                <h2 class="text-xl font-bold mb-6 text-gray-900">
+                    <span lang-content="zh">第四部分：為什麼需要這份問卷</span>
+                    <span lang-content="en">Part 4: Why This Survey is Needed</span>
+                </h2>
+                <div class="space-y-6 text-gray-700">
+                    <p lang-content="zh">FALO Web 目前仍在形成過程中。我們深知，要建立一個具備參考價值的知識交流平台，不能僅憑抽象想像，而必須奠基於客觀且真實的使用者基礎之上。</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 py-4">
+                        <div class="p-4 border-l border-gray-100">
+                            <span class="block text-xs font-bold text-force-gold mb-2">01</span>
+                            <p class="text-sm font-bold text-gray-900 mb-1" lang-content="zh">使用習慣</p>
+                            <p class="text-xs text-gray-500" lang-content="zh">最常採用的 AI 模式與互動慣性。</p>
+                        </div>
+                        <div class="p-4 border-l border-gray-100">
+                            <span class="block text-xs font-bold text-force-gold mb-2">02</span>
+                            <p class="text-sm font-bold text-gray-900 mb-1" lang-content="zh">實務情境</p>
+                            <p class="text-xs text-gray-500" lang-content="zh">AI 實際上解決了哪些具體問題。</p>
+                        </div>
+                        <div class="p-4 border-l border-gray-100">
+                            <span class="block text-xs font-bold text-force-gold mb-2">03</span>
+                            <p class="text-sm font-bold text-gray-900 mb-1" lang-content="zh">痛點與需求</p>
+                            <p class="text-xs text-gray-500" lang-content="zh">學習或導入 AI 時的真實挑戰。</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 第五部分 / CTA -->
+            <section>
+                <h2 class="text-xl font-bold mb-6 text-gray-900">
+                    <span lang-content="zh">第五部分：邀請參與</span>
+                    <span lang-content="en">Part 5: Join the Initiative</span>
+                </h2>
+                <div class="space-y-10">
+                    <p class="text-gray-700" lang-content="zh">
+                        FALO 是一場正在進行中的開放探索，而這個從 <strong>Taiwan</strong> 起步的交流網絡，需要仰賴每一個真實經驗的貢獻來共同形塑。我們誠摯地邀請您撥冗填寫，讓我們共同描繪屬於 <strong>Formosa</strong> 的 AI 生活展望。
+                    </p>
+
+                    <div class="cta-box p-10 text-center rounded">
+                        <h3 class="text-lg font-bold mb-6 text-gray-900">
+                            <span lang-content="zh">填寫 FALO AI 問卷調查</span>
+                            <span lang-content="en">Take the FALO AI Survey</span>
+                        </h3>
+                        <a href="https://falo-taiwan.github.io/survey" target="_blank" class="inline-flex items-center px-10 py-3 bg-white border border-gray-300 text-sm font-bold hover:border-force-orange transition-colors">
+                            <span lang-content="zh">進入問卷，幫助計畫成形</span>
+                            <span lang-content="en">Join the Survey & Help Shape FALO</span>
+                            <svg class="ml-3 w-4 h-4 force-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </a>
+                        <p class="mt-6 text-[11px] text-gray-400 font-medium tracking-widest uppercase">From Formosa, For the Future</p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-100 py-16 px-6">
+        <div class="max-w-4xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
+            <div class="space-y-4">
+                <div class="flex items-center space-x-2">
+                    <span class="font-bold text-lg">FALO</span>
+                    <span class="text-xs text-gray-300 font-mono">Taiwan AI Initiative</span>
+                </div>
+                <p class="text-[11px] text-gray-400 max-w-sm leading-relaxed">
+                    © FALO — Formosa AI Life Outlook (Taiwan)<br>
+                    FALO is an open AI exploration initiative formed by practitioners and enthusiasts from diverse industries.
+                </p>
+            </div>
+            
+            <div class="text-[10px] font-mono font-bold text-gray-300 flex space-x-6">
+                <span>VER: V0.01</span>
+                <span>ORIGIN: TW / FORMOSA</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 滾動條 -->
+    <div id="scroll-progress" class="fixed top-0 left-0 h-0.5 bg-force-orange z-[60] transition-all duration-300" style="width: 0%"></div>
+
+    <script>
+        function switchLang(lang) {
+            const body = document.body;
+            const btnZh = document.getElementById('btn-zh');
+            const btnEn = document.getElementById('btn-en');
+
+            if (lang === 'en') {
+                body.classList.add('lang-active-en');
+                btnEn.classList.add('bg-white', 'shadow-sm', 'text-gray-900');
+                btnEn.classList.remove('text-gray-500');
+                btnZh.classList.remove('bg-white', 'shadow-sm', 'text-gray-900');
+                btnZh.classList.add('text-gray-500');
+            } else {
+                body.classList.remove('lang-active-en');
+                btnZh.classList.add('bg-white', 'shadow-sm', 'text-gray-900');
+                btnZh.classList.remove('text-gray-500');
+                btnEn.classList.remove('bg-white', 'shadow-sm', 'text-gray-900');
+                btnEn.classList.add('text-gray-500');
+            }
+        }
+
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("scroll-progress").style.width = scrolled + "%";
+        };
+    </script>
+</body>
+</html>
